@@ -11,13 +11,13 @@ export const getPokemonData = async () => {
   return result;
 };
 
-export const getSpeciesDataById = async (id) => {
+export const getSpeciesDataById = async (id: any) => {
   const response = await fetch(`${baseURL}/pokemon-species/${id}/`);
   const result = await response.json();
   return result;
 };
 
-export const getPokemonTypesById = async (id) => {
+export const getPokemonTypesById = async (id: any) => {
   const response = await fetch(`${baseURL}/type/${id}/`);
   const result = await response.json();
   return result;
@@ -36,33 +36,31 @@ export const getPokemonGenders = async () => {
 };
 
 
-export const getPokemonDataById = async (id) => {
+export const getPokemonDataById = async (id: any) => {
   const response = await fetch(`${baseURL}/pokemon/${id}/`);
   const result = response.json();
   return result;
 };
 
 
-export const getPokemonDataByURL = async (URL) => {
+export const getPokemonDataByURL = async (URL: any) => {
   const response = await fetch(URL);
   const result = response.json();
   return result;
 }
 
-export const numberFormation = (number) => {
-  if (Number(number) < 10) number = `00${number}`;
-  if (Number(number) > 10 && Number(number) < 100) number = `0${number}`;
-  return number;
+export const numberFormation = (number: any) => {
+  let formattedNumber = number;
+  if (Number(number) < 10) formattedNumber = `00${number}`;
+  if (Number(number) > 10 && Number(number) < 100) formattedNumber = `0${number}`;
+  return formattedNumber;
 }
 
-export const getAllParallelCall = async (ApiUrls) => {
-  return await Promise.all(
-    ApiUrls.map(async url => {
+export const getAllParallelCall = async (ApiUrls: any) => Promise.all(
+    ApiUrls.map(async (url: any) => {
       const res = await fetch(url);
       return res.json(); // Send request for each id
-    }));
-}
+    })
+)
 
-export const removeDuplicateBy = (arr, prop) => {
-  return [...new Map(arr.map((m) => [m[prop], m])).values()];
-}
+export const removeDuplicateBy = (arr: any, prop: any) => [...new Map(arr.map((m: any) => [m[prop], m])).values()]

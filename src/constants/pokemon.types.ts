@@ -81,37 +81,43 @@ export const POKEMON_TYPE = Object.freeze({
     }
 })
 
-export const getPokcolor = (type) => {
-    return POKEMON_TYPE[type] ? POKEMON_TYPE[type].color : POKEMON_TYPE['unknown'].color;
-}
+export const getPokcolor = (type: any) => (
+    POKEMON_TYPE[type as keyof typeof POKEMON_TYPE]
+        ? POKEMON_TYPE[type as keyof typeof POKEMON_TYPE].color
+        : POKEMON_TYPE.unknown.color
+);
 
-export const getBackground = (pokemonTypes) => {
-    var color = "";
+export const getBackground = (pokemonTypes: any) => {
+    let color = "";
+    let pokemontype1 = "";
+
     if (pokemonTypes.length) {
-        var { type: { name: pokemontype1 } } = pokemonTypes[0];
+        const { type: { name: firstType } } = pokemonTypes[0];
+        pokemontype1 = firstType;
     }
+
     if (pokemonTypes.length > 1) {
         const { type: { name: pokemontype2 } } = pokemonTypes[1];
         color = `linear-gradient(180deg, ${getPokcolor(pokemontype1)} 0%, ${getPokcolor(pokemontype2)} 100%)`;
     } else {
-        const { type: { name: pokemontype1 } } = pokemonTypes[0];
-        color = getPokcolor(pokemontype1)
+        color = getPokcolor(pokemontype1);
     }
     return color;
 }
 
 
-export const getPokemonDescription = (data = []) => {
+export const getPokemonDescription = (data: any[] = []) => {
     if (data.length) {
-        let uniqueTextArray = [];
-        return data.reduce((acc, next) => {
+        let uniqueTextArray: any[] = [];
+        return data.reduce((acc: any, next: any) => {
             if (next.language.name === "en" && !uniqueTextArray.includes(next.flavor_text)) {
                 uniqueTextArray.push(next.flavor_text);
-                return acc += next.flavor_text.replace(/\n|\f/g, " ");
+                return acc + next.flavor_text.replace(/\n|\f/g, " ");
             }
             return acc;
         }, "");
     }
+    return "";
 }
 
 export const getCamleCaseString = (str = "") => {
